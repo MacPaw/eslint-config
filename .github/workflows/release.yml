@@ -23,18 +23,18 @@ jobs:
       releaseReady: ${{ steps.releaseOutputs.outputs.releaseReady }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@v3.7.0
         with:
           persist-credentials: false
 
       - name: Configure git user
-        uses: ./.github/actions/github-config
+        uses: $/.github/actions/github-config
         with:
           gpg-key-base64: ${{ secrets.CI_GITHUB_GPG_KEY_BASE64 }}
           gpg-key-signing: ${{ secrets.CI_GITHUB_GPG_KEY_SIGNING }}
 
       - name: Prepare node
-        uses: ./.github/actions/prepare-node
+        uses: $/.github/actions/prepare-node
         id: prepare-node
         with:
           node-version: 20
@@ -48,7 +48,7 @@ jobs:
 
       - name: Create Release or publish to NPM Registry
         id: changesets
-        uses: changesets/action@v1
+        uses: changesets/action@v1.9.0
         with:
           publish: pnpm changes:release
           title: "ci(changesets): :package: version update for packages"
@@ -73,18 +73,18 @@ jobs:
       packages: write
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@v3.7.0
         with:
           persist-credentials: false
 
       - name: Configure git user
-        uses: ./.github/actions/github-config
+        uses: $/.github/actions/github-config
         with:
           gpg-key-base64: ${{ secrets.CI_GITHUB_GPG_KEY_BASE64 }}
           gpg-key-signing: ${{ secrets.CI_GITHUB_GPG_KEY_SIGNING }}
 
       - name: Prepare node
-        uses: ./.github/actions/prepare-node
+        uses: $/.github/actions/prepare-node
         id: prepare-node
         with:
           node-version: 20
@@ -99,7 +99,7 @@ jobs:
 
       - name: Publish to Github Registry
         id: changesets
-        uses: changesets/action@v1
+        uses: changesets/action@v1.9.0
         with:
           publish: pnpm changes:release:gh
           setupGitUser: false
