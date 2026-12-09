@@ -64,6 +64,15 @@ Steps to make a release:
 
 After a successful release, ensure you create a backmerge pull request from `release` to `master`. This ensures that the `master` branch stays up-to-date with the latest versions and changes.
 
+### 4. Updating the Actions lockfile
+
+`.github/workflows/actions.lock` records the commit every GitHub Action of the release workflow runs at, and GitHub requires each action the workflow uses to be present in it. After changing a `uses:` line in `.github/workflows/` or `.github/actions/`, rerun the `gh actions-lock` extension of the GitHub CLI and commit the lockfile together with the change:
+
+```bash
+gh extension install github/gh-actions-lock  # once
+gh actions-lock
+```
+
 ## Testing in related projects
 There is a way to test new version of eslint-config without publishing it to npm:
 
