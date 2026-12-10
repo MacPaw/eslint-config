@@ -26,11 +26,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v3
 
+      # changeset publish creates annotated tags locally; the action pushes them and the version commit through the API.
       - name: Configure git user
-        uses: ./.github/actions/github-config
-        with:
-          gpg-key-base64: ${{ secrets.CI_GITHUB_GPG_KEY_BASE64 }}
-          gpg-key-signing: ${{ secrets.CI_GITHUB_GPG_KEY_SIGNING }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
       - name: Prepare node
         uses: ./.github/actions/prepare-node
@@ -53,6 +53,7 @@ jobs:
           title: "ci(changesets): :package: version update for packages"
           commit: "chore(release): version update for packages"
           setupGitUser: false
+          commitMode: github-api
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
@@ -74,11 +75,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v3
 
+      # changeset publish creates annotated tags locally; the action pushes them and the version commit through the API.
       - name: Configure git user
-        uses: ./.github/actions/github-config
-        with:
-          gpg-key-base64: ${{ secrets.CI_GITHUB_GPG_KEY_BASE64 }}
-          gpg-key-signing: ${{ secrets.CI_GITHUB_GPG_KEY_SIGNING }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
       - name: Prepare node
         uses: ./.github/actions/prepare-node
@@ -100,6 +101,7 @@ jobs:
         with:
           publish: pnpm changes:release:gh
           setupGitUser: false
+          commitMode: github-api
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
