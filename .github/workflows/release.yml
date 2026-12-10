@@ -9,21 +9,20 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
 
 permissions:
-  id-token: write # Required for Trusted publishing
-  contents: write
-  pull-requests: write
+  contents: read
 
 jobs:
   release:
     name: Release
     runs-on: ubuntu-latest
     continue-on-error: false
+    permissions:
+      id-token: write # Required for Trusted publishing
+      contents: write
+      pull-requests: write
     outputs:
       releaseReady: ${{ steps.releaseOutputs.outputs.releaseReady }}
     steps:
-      - name: Cancel previous jobs
-        uses: styfle/cancel-workflow-action@0.11.0
-
       - name: Checkout
         uses: actions/checkout@v3
 
@@ -48,7 +47,7 @@ jobs:
 
       - name: Create Release or publish to NPM Registry
         id: changesets
-        uses: changesets/action@v1
+        uses: changesets/action@a45c4d594aa4e2c509dc14a9f2b3b67ba3780d0d # v1.9.0
         with:
           publish: pnpm changes:release
           title: "ci(changesets): :package: version update for packages"
@@ -72,9 +71,6 @@ jobs:
       contents: read
       packages: write
     steps:
-      - name: Cancel previous jobs
-        uses: styfle/cancel-workflow-action@0.11.0
-
       - name: Checkout
         uses: actions/checkout@v3
 
@@ -100,7 +96,7 @@ jobs:
 
       - name: Publish to Github Registry
         id: changesets
-        uses: changesets/action@v1
+        uses: changesets/action@a45c4d594aa4e2c509dc14a9f2b3b67ba3780d0d # v1.9.0
         with:
           publish: pnpm changes:release:gh
           setupGitUser: false
