@@ -24,7 +24,7 @@ jobs:
       releaseReady: ${{ steps.releaseOutputs.outputs.releaseReady }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26 # v3.7.0
 
       # changeset publish creates annotated tags locally; the action pushes them and the version commit through the API.
       - name: Configure git user
@@ -73,7 +73,7 @@ jobs:
       packages: write
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26 # v3.7.0
 
       # changeset publish creates annotated tags locally; the action pushes them and the version commit through the API.
       - name: Configure git user
